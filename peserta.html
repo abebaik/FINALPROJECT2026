@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Gathering Lintas Angkatan 2005 - 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+
+  <!-- TAHAP 1: SURAT UNDANGAN GATHERING -->
+  <section id="suratUndangan" class="min-h-screen flex items-center justify-center p-4 py-10 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900">
+    <div class="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-amber-200/40 animate-fade-in">
+      
+      <div class="bg-indigo-900 text-white px-6 py-8 text-center border-b-4 border-amber-400">
+        <span class="bg-amber-400 text-slate-900 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">Surat Undangan Resmi</span>
+        <h1 class="text-2xl md:text-4xl font-bold mt-4 tracking-tight">FINPRO 2026</h1>
+        <p class="text-indigo-200 text-sm md:text-base mt-1">Gathering & Silaturahmi Lintas Angkatan (2005 – 2026)</p>
+      </div>
+
+      <div class="p-6 md:p-10 space-y-5 text-slate-700 leading-relaxed text-sm md:text-base">
+        <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-100 pb-3">
+          <span>No: 001/PAN-FINPRO/2026</span>
+          <span>Hal: Undangan Gathering Akbar</span>
+        </div>
+
+        <p class="font-semibold text-slate-900">Assalamu’alaikum Warahmatullahi Wabarakatuh,</p>
+        
+        <p>
+          Dengan penuh rasa syukur dan hormat, kami mengundang seluruh rekan dan alumni lintas angkatan mulai dari <strong>Angkatan 2005 hingga Angkatan 2026</strong> untuk hadir dan menyambung kembali tali silaturahmi dalam acara <strong>FINPRO 2026</strong>.
+        </p>
+
+        <p>
+          Acara ini diselenggarakan sebagai ruang temu kangen, berbagi pengalaman, serta mempererat kebersamaan antar-generasi yang akan dilaksanakan pada:
+        </p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 space-y-2.5 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="text-lg">📅</span>
+            <div>
+              <p class="text-xs text-slate-400 uppercase font-semibold">Hari & Tanggal</p>
+              <p class="font-bold text-slate-900">Sabtu, 6 Februari 2027</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-lg">⏰</span>
+            <div>
+              <p class="text-xs text-slate-400 uppercase font-semibold">Waktu</p>
+              <p class="font-bold text-slate-900">15.00 – 20.00 WIB</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-lg">📍</span>
+            <div>
+              <p class="text-xs text-slate-400 uppercase font-semibold">Tempat</p>
+              <p class="font-bold text-slate-900">Syahida Inn UIN Syarif Hidayatullah</p>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          Besar harapan kami atas kehadiran rekan-rekan sekalian untuk memeriahkan momen kebersamaan ini. Silakan buka detail acara dan lakukan konfirmasi kehadiran melalui tombol di bawah ini.
+        </p>
+
+        <div class="pt-2">
+          <p class="text-xs text-slate-500">Hormat kami,</p>
+          <p class="font-bold text-indigo-900">Panitia Pelaksana FINPRO 2026</p>
+        </div>
+
+        <div class="pt-4">
+          <button onclick="bukaUndangan()" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-900/20 transition flex items-center justify-center gap-2 text-base cursor-pointer">
+            <span>Buka Detail Acara & Daftar Kehadiran</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAHAP 2: INFORMASI LENGKAP ACARA & FORMULIR PENDAFTARAN -->
+  <div id="kontenUtama" class="hidden animate-fade-in">
+    <header class="bg-indigo-900 text-white py-10 px-4 text-center">
+      <button onclick="kembaliKeUndangan()" class="text-xs text-indigo-200 hover:text-white underline mb-3 inline-block cursor-pointer">← Lihat Kembali Surat Undangan</button>
+      <h1 class="text-2xl md:text-4xl font-bold">FINPRO 2026 • Gathering Lintas Angkatan</h1>
+      <p class="text-indigo-200 text-sm md:text-base mt-1">Sabtu, 6 Februari 2027 • 15.00 – 20.00 WIB • Syahida Inn UIN Syarif Hidayatullah</p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-10 space-y-10">
+      <section class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h2 class="text-xl font-bold text-indigo-900 mb-3">📍 Lokasi & Registrasi Lobby</h2>
+          <p class="text-sm text-slate-700 font-semibold mb-1">Syahida Inn UIN Syarif Hidayatullah</p>
+          <p class="text-sm text-slate-600 mb-4">Registrasi ulang dilakukan di meja panitia Lobby Utama dengan menunjukkan QR Code kartu peserta yang didapat setelah mengisi formulir di bawah.</p>
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
+            <strong>Info Penjemputan:</strong> Panitia menyediakan titik kumpul penjemputan dari stasiun/terminal terdekat (jadwal final diinfokan H-3 di grup).
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <h2 class="text-xl font-bold text-indigo-900 mb-3">🕒 Rundown Acara</h2>
+          <ul class="text-sm space-y-2.5 text-slate-700">
+            <li><strong>15.00 – 15.30:</strong> Registrasi Lobby & Scan QR</li>
+            <li><strong>15.30 – 16.30:</strong> Pembukaan & Sambutan Lintas Angkatan</li>
+            <li><strong>16.30 – 18.00:</strong> Sesi Sharing & Games Angkatan 2005–2026</li>
+            <li><strong>18.00 – 19.00:</strong> Ishoma & Makan Malam Bersama</li>
+            <li><strong>19.00 – 20.00:</strong> Foto Bersama, Doorprize & Penutup</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="daftar" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-bold text-indigo-900 mb-1">Formulir Konfirmasi Kehadiran</h2>
+        <p class="text-sm text-slate-500 mb-6">Nomor kedatangan (contoh: <code class="bg-slate-100 px-1 rounded">2025-1</code>) akan dibuat otomatis sesuai urutan pendaftar di angkatan Anda.</p>
+
+        <form id="regForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-1">Angkatan (2005 – 2026) *</label>
+              <select id="angkatan" required class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600"></select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-1">Estimasi Nomor Kedatangan</label>
+              <input type="text" id="previewNomor" readonly class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 font-mono font-bold text-indigo-700">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Alergi / Pantangan Makanan</label>
+            <input type="text" id="alergi" placeholder="Contoh: Tidak ada / Alergi udang / Vegetarian" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-1">Opsi Penjemputan (Tentatif / Belum Pasti)</label>
+            <select id="jemput" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600">
+              <option value="Belum Pasti">Belum Pasti (Menyusul)</option>
+              <option value="Perlu Dijemput">Perlu Dijemput Panitia</option>
+              <option value="Berangkat Mandiri">Tidak (Berangkat Mandiri)</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition cursor-pointer">Daftar & Buat Kartu QR</button>
+        </form>
+      </section>
+
+      <section id="kartuSection" class="hidden bg-indigo-950 text-white p-6 md:p-8 rounded-2xl text-center">
+        <h3 class="text-xl font-bold text-amber-400">Kartu Registrasi Lobby Anda</h3>
+        <p class="text-xs text-indigo-200 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
+        <div class="bg-white text-slate-900 max-w-xs mx-auto mt-6 p-5 rounded-xl shadow-lg">
+          <div id="qrcode" class="flex justify-center my-2"></div>
+          <p id="cardKode" class="text-2xl font-mono font-extrabold text-indigo-700 mt-3"></p>
+          <p id="cardNama" class="font-bold text-base mt-1"></p>
+          <p id="cardDetail" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF01fdfBtR9AFDzk51_ZtgNk08rUIoemJ2aXeAlBEVHCOnGNsfUCTsU4oaYtJTz-pT/exec";
+
+    function bukaUndangan() {
+      document.getElementById('suratUndangan').classList.add('hidden');
+      document.getElementById('kontenUtama').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function kembaliKeUndangan() {
+      document.getElementById('kontenUtama').classList.add('hidden');
+      document.getElementById('suratUndangan').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const selectAngkatan = document.getElementById('angkatan');
+    const previewNomor = document.getElementById('previewNomor');
+    let dataPeserta = JSON.parse(localStorage.getItem('gathering_peserta_baru') || '[]');
+
+    for (let thn = 2026; thn >= 2005; thn--) {
+      const opt = document.createElement('option');
+      opt.value = thn;
+      opt.textContent = 'Angkatan ' + thn;
+      selectAngkatan.appendChild(opt);
+    }
+
+    function hitungNomor(angkatan) {
+      const jumlah = dataPeserta.filter(p => p.angkatan == angkatan).length;
+      return `${angkatan}-${jumlah + 1}`;
+    }
+
+    function updatePreview() {
+      previewNomor.value = hitungNomor(selectAngkatan.value);
+    }
+    selectAngkatan.addEventListener('change', updatePreview);
+    updatePreview();
+
+    document.getElementById('regForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Memproses pendaftaran...';
+
+      const nama = document.getElementById('nama').value.trim();
+      const angkatan = selectAngkatan.value;
+      const alergi = document.getElementById('alergi').value.trim() || 'Tidak ada';
+      const jemput = document.getElementById('jemput').value;
+      let kodeFinal = hitungNomor(angkatan);
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ nama, angkatan, alergi, jemput })
+        });
+        const hasil = await res.json();
+        if (hasil.kode) kodeFinal = hasil.kode;
+      } catch (err) {
+        alert('Gagal terhubung ke server, menyimpan secara lokal.');
+      }
+
+      dataPeserta.push({ kode: kodeFinal, nama, angkatan, alergi, jemput });
+      localStorage.setItem('gathering_peserta_baru', JSON.stringify(dataPeserta));
+      updatePreview();
+
+      document.getElementById('kartuSection').classList.remove('hidden');
+      document.getElementById('cardKode').textContent = kodeFinal;
+      document.getElementById('cardNama').textContent = nama;
+      document.getElementById('cardDetail').textContent = `Angkatan ${angkatan} • Alergi: ${alergi} • Jemput: ${jemput}`;
+      
+      const qrBox = document.getElementById('qrcode');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: kodeFinal, width: 160, height: 160 });
+
+      document.getElementById('kartuSection').scrollIntoView({ behavior: 'smooth' });
+      btn.disabled = false;
+      btn.textContent = 'Daftar & Buat Kartu QR';
+      this.reset();
+      updatePreview();
+    });
+  </script>
+</body>
+</html>
