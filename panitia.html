@@ -64,7 +64,7 @@
 
   <script>
     // PASTIKAN URL INI SAMA PERSIS DENGAN SCRIPT_URL DI HALAMAN PESERTA (index.html)
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3qEFNon3lupsE3XJ5Vffl_bsARtAegymzTKnMQVyG-K-QV6HqKIYibx0cxye3pIo8/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/library/d/1dCRGS92gko08ZrEnydygOROYStuCG4Fd2Vq2W3L5_3JDdxhEX9klfNGZ/1";
 
     let sedangMemproses = false;
     let riwayatScan = [];
@@ -157,18 +157,23 @@
       if (e.key === 'Enter') prosesManual();
     });
 
-    // Inisialisasi Kamera Belakang HP/Laptop
+       // Inisialisasi Kamera (Otomatis fallback ke webcam jika dibuka di laptop)
     const html5QrCode = new Html5Qrcode("reader");
-    html5QrCode.start(
-      { facingMode: "environment" },
-      { fps: 10, qrbox: { width: 230, height: 230 } },
-      (decodedText) => {
-        kirimCheckIn(decodedText);
-      },
-      () => {}
-    ).catch(err => {
-      document.getElementById('scanStatus').textContent = 'Kamera tidak dapat diakses. Gunakan input manual di bawah.';
+    Html5Qrcode.getCameras().then(devices => {
+      if (devices && devices.length) {
+        // Pilih kamera belakang jika ada (HP), jika tidak pakai kamera pertama (Laptop)
+        const backCam = devices.find(d => d.label.toLowerCase().includes('back') || d.label.toLowerCase().includes('belakang'));
+        const cameraId = backCam ? backCam.id : devices[0].id;
+
+        html5QrCode.start(
+          cameraId,
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          (decodedText) => { kirimCheckIn(decodedText); },
+          () => {}
+        );
+      } else {
+        document.getElementById('scanStatus').textContent = 'Kamera tidak terdeteksi. Gunakan input manual di bawah.';
+      }
+    }).catch(err => {
+      document.getElementById('scanStatus').textContent = 'Izin kamera ditolak browser. Klik ikon gembok di bilah alamat untuk mengizinkan.';
     });
-  </script>
-</body>
-</html>
