@@ -12,43 +12,192 @@
     .font-serif-title { font-family: 'Cinzel', serif; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Efek Teks Emas Berkilau seperti Judul di Referensi */
+    /* ================= TAHAP 1: ANIMASI PINTU 3D ================= */
+    .scene-pintu {
+      perspective: 1400px;
+    }
+    .daun-pintu {
+      transform-origin: left center;
+      transition: transform 1.6s cubic-bezier(0.25, 1, 0.35, 1), filter 1.2s ease;
+      transform-style: preserve-3d;
+    }
+    .pintu-terbuka .daun-pintu {
+      transform: rotateY(-108deg);
+      filter: brightness(1.4);
+    }
+    .zoom-masuk-pintu {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease 0.7s;
+    }
+    .pintu-terbuka.zoom-masuk-pintu {
+      transform: scale(1.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pulseKnob {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(251, 191, 36, 0); }
+    }
+    .knob-glow { animation: pulseKnob 2.2s infinite; }
+
+    /* ================= TAHAP 2: TAMAN & BUBBLE SURAT ================= */
+    @keyframes gardenZoom {
+      0% { transform: scale(1.18); filter: brightness(0.7); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .taman-masuk {
+      animation: gardenZoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gelembung Mengambang dari Taman */
+    @keyframes bubbleRise {
+      0% { opacity: 0; transform: translateY(90px) scale(0.3); }
+      65% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bubble-item {
+      opacity: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(253, 230, 138, 0.35) 60%, rgba(245, 158, 11, 0.25));
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.3), inset 0 0 18px rgba(255, 255, 255, 0.7);
+    }
+    .taman-aktif .bubble-1 { animation: bubbleRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+    .taman-aktif .bubble-2 { animation: bubbleRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards; }
+    .taman-aktif .bubble-3 { animation: bubbleRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards; }
+    .taman-aktif .bubble-main { animation: bubbleRise 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards; }
+
+    /* Kunang-kunang taman */
+    @keyframes firefly {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(12px, -22px) scale(1.3); opacity: 1; }
+    }
+    .firefly-dot { animation: firefly 3.5s ease-in-out infinite; }
+
+    /* ================= TAHAP 3: KARTU UNDANGAN HONEY ================= */
     .gold-calligraphy {
       background: linear-gradient(180deg, #FFF3B0 0%, #F59E0B 45%, #B45309 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0px 3px 0px #ffffff) drop-shadow(0px 6px 10px rgba(120, 53, 15, 0.35));
     }
-
-    /* Tekstur Kertas Perkamen di Tengah */
     .parchment-box {
       background: linear-gradient(180deg, #FFFDF7 0%, #FEF9E7 50%, #FBF3D5 100%);
       box-shadow: 0 20px 45px -10px rgba(120, 53, 15, 0.25), inset 0 0 25px rgba(245, 158, 11, 0.15);
     }
-
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
     }
-    .bee-float { animation: floatSlow 3.5s ease-in-out infinite; }
-    .bee-float-delay { animation: floatSlow 4.2s ease-in-out 1s infinite; }
+    .bee-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .bee-float-delay { animation: floatSlow 4.1s ease-in-out 1s infinite; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popInCard {
+      0% { opacity: 0; transform: scale(0.75) translateY(30px); }
+      70% { opacity: 1; transform: scale(1.02) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .card-pop { animation: popInCard 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
-<body class="bg-amber-50 text-stone-800 min-h-screen">
+<body class="bg-stone-950 text-stone-800 min-h-screen overflow-x-hidden">
 
-  <!-- TAHAP 1: SURAT UNDANGAN TEMA HONEY, BEE & SUNFLOWER -->
-  <section id="suratUndangan" class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-b from-sky-200 via-sky-100 to-amber-100 relative overflow-hidden">
-    
-    <!-- Kartu Undangan Utama -->
-    <div class="max-w-lg w-full rounded-[2rem] shadow-2xl overflow-hidden relative bg-gradient-to-b from-sky-300 via-sky-100 to-lime-100 border-4 border-white/80 animate-fade-in">
+  <!-- =====================================================================
+       STAGE 1: PINTU AJAIB (AWAL MASUK WEBSITE)
+  ====================================================================== -->
+  <section id="stagePintu" onclick="bukaPintuTaman()" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950 cursor-pointer select-none overflow-hidden">
+    <div id="pintuWrapper" class="zoom-masuk-pintu scene-pintu relative w-full max-w-md h-full max-h-[860px] flex items-center justify-center">
       
-      <!-- Dekorasi Tetesan Madu (Honey Drip) di Bagian Atas -->
+      <!-- Bingkai Luar Pintu -->
+      <div class="relative w-full h-full overflow-hidden shadow-2xl border-x-4 border-amber-500/30">
+        <!-- Latar Cahaya Keemasan dari Balik Pintu saat Terbuka -->
+        <div class="absolute inset-0 bg-gradient-to-b from-amber-200 via-yellow-100 to-amber-400 flex items-center justify-center">
+          <div class="w-64 h-64 bg-white rounded-full blur-3xl opacity-90"></div>
+        </div>
+
+        <!-- Daun Pintu (Menggunakan foto pintu.jpg) -->
+        <div class="daun-pintu relative w-full h-full">
+          <img src="pintu.jpg" alt="Pintu Undangan FINPRO 2026" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/45"></div>
+
+          <!-- Tombol Ketuk Gagang Pintu -->
+          <div class="absolute inset-0 flex flex-col items-center justify-between py-12 px-6 text-center">
+            <div class="bg-black/45 backdrop-blur-sm border border-amber-300/40 px-4 py-1.5 rounded-full">
+              <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-200">Undangan Khusus</p>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <div class="knob-glow w-20 h-20 rounded-full bg-amber-400/90 border-4 border-white flex items-center justify-center text-3xl shadow-2xl mb-4">
+                ✨
+              </div>
+              <h1 class="font-script text-5xl text-amber-200 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Finpro 2026</h1>
+              <p class="text-xs font-semibold text-white/95 bg-black/55 px-4 py-2 rounded-full mt-3 border border-amber-300/40 animate-bounce">
+                Ketuk Pintu untuk Masuk →
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 2: TAMAN AJAIB & GELEMBUNG-GELEMBUNG SURAT UNDANGAN
+  ====================================================================== -->
+  <section id="stageTaman" class="hidden fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-amber-950">
+    <!-- Foto Taman (Menggunakan foto taman.jpg) -->
+    <img id="bgTamanImg" src="taman.jpg" alt="Taman FINPRO 2026" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/60"></div>
+
+    <!-- Efek Kunang-Kunang Cahaya di Taman -->
+    <div class="firefly-dot absolute top-1/4 left-1/4 w-3 h-3 rounded-full bg-amber-300 blur-[2px]"></div>
+    <div class="firefly-dot absolute top-1/2 right-1/4 w-2.5 h-2.5 rounded-full bg-yellow-200 blur-[1px]" style="animation-delay: 1.2s;"></div>
+    <div class="firefly-dot absolute bottom-1/3 left-1/3 w-3.5 h-3.5 rounded-full bg-amber-400 blur-[2px]" style="animation-delay: 2.1s;"></div>
+
+    <!-- Gelembung-Gelembung Undangan yang Muncul di Taman -->
+    <div id="bubbleContainer" class="relative z-10 w-full max-w-md px-5 flex flex-col items-center text-center space-y-4">
+      
+      <!-- Bubble 1: Sapaan -->
+      <div class="bubble-item bubble-1 px-5 py-2.5 rounded-full text-amber-950 text-xs font-bold shadow-lg">
+        ✨ Selamat Datang di Taman Kenangan FINPRO ✨
+      </div>
+
+      <!-- Bubble 2: Angkatan -->
+      <div class="bubble-item bubble-2 px-6 py-3 rounded-full text-amber-950 text-xs sm:text-sm font-semibold shadow-lg">
+        🐝 Reunian Lintas Angkatan 2005 – 2026
+      </div>
+
+      <!-- Bubble 3: Tanggal & Tempat -->
+      <div class="bubble-item bubble-3 px-6 py-3 rounded-3xl text-amber-950 text-xs font-bold shadow-lg">
+        📅 Sabtu, 6 Februari 2027 • 📍 Syahida Inn UIN Jakarta
+      </div>
+
+      <!-- Bubble Utama: Tombol Pecahkan Bubble / Buka Surat Undangan -->
+      <div class="bubble-item bubble-main mt-2 p-6 rounded-[2.5rem] w-full shadow-2xl">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 border-2 border-white flex items-center justify-center text-3xl shadow-md bee-float">
+          💌
+        </div>
+        <h2 class="font-script text-4xl sm:text-5xl text-amber-950 drop-shadow-sm">Surat Undangan</h2>
+        <p class="text-xs text-amber-950/90 font-medium mt-1 mb-5">
+          Sebuah gelembung undangan khusus telah tiba untuk Anda. Ketuk untuk membuka isi suratnya!
+        </p>
+        <button onclick="pecahkanBubbleKeSurat()" class="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold py-3.5 px-6 rounded-full shadow-xl border-2 border-amber-200 transition transform active:scale-95 text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+          Buka Gelembung Undangan 🫧
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 3: KARTU SURAT UNDANGAN TEMA HONEY & SUNFLOWER
+  ====================================================================== -->
+  <section id="suratUndangan" class="hidden min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-b from-sky-200 via-sky-100 to-amber-100 relative overflow-hidden">
+    
+    <div id="kartuUndanganMain" class="max-w-lg w-full rounded-[2rem] shadow-2xl overflow-hidden relative bg-gradient-to-b from-sky-300 via-sky-100 to-lime-100 border-4 border-white/80">
+      
+      <!-- Dekorasi Tetesan Madu -->
       <div class="w-full relative z-10 -mt-1">
         <svg viewBox="0 0 500 115" class="w-full h-auto drop-shadow-md" preserveAspectRatio="none">
           <defs>
@@ -62,7 +211,6 @@
         </svg>
       </div>
 
-      <!-- Dekorasi Dedaunan Kiri & Kanan Atas -->
       <div class="absolute top-12 -left-4 text-5xl opacity-85 pointer-events-none select-none rotate-12">🌿</div>
       <div class="absolute top-14 -right-4 text-5xl opacity-85 pointer-events-none select-none -scale-x-100 -rotate-12">🌿</div>
 
@@ -75,20 +223,14 @@
 
       <!-- Area Bingkai Perkamen & Lebah -->
       <div class="relative px-5 sm:px-8 pt-6 pb-8 z-20">
-        
-        <!-- Lebah Kiri Atas -->
         <div class="absolute top-2 left-3 sm:left-5 text-4xl sm:text-5xl z-30 bee-float drop-shadow-md select-none">🐝</div>
-        <!-- Lebah Kanan Tengah -->
         <div class="absolute top-1/2 -right-1 sm:right-2 text-3xl sm:text-4xl z-30 bee-float-delay drop-shadow-md select-none -scale-x-100">🐝</div>
 
-        <!-- Ornamen Mahkota Emas Atas Bingkai -->
         <div class="mx-auto w-4/5 h-5 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 rounded-t-full border-2 border-amber-500/60 shadow-sm flex items-center justify-center">
           <span class="text-amber-700 text-xs">✦ ❁ ✦</span>
         </div>
 
-        <!-- Kotak Kertas Perkamen Isi Surat (Rata Tengah seperti Contoh) -->
         <div class="parchment-box rounded-2xl border-2 border-amber-400/70 px-5 py-7 sm:px-8 sm:py-8 text-center relative">
-          
           <p class="text-[11px] font-semibold uppercase tracking-widest text-amber-800/75 mb-3">
             Assalamu’alaikum Wr. Wb.
           </p>
@@ -97,7 +239,6 @@
             Dengan penuh rasa syukur dan hangatnya kebersamaan, kami mengundang seluruh rekan serta alumni dari <strong>Angkatan 2005 hingga 2026</strong> untuk hadir dalam acara temu kangen & silaturahmi akbar <strong>FINPRO 2026</strong>.
           </p>
 
-          <!-- Detail Waktu & Tempat -->
           <div class="my-5 py-3.5 px-3 bg-amber-100/70 border-y border-amber-400/50 rounded-xl space-y-1.5 text-xs sm:text-sm">
             <p class="font-bold text-amber-950">📅 Sabtu, 6 Februari 2027</p>
             <p class="font-semibold text-amber-900">⏰ Pukul 15.00 – 20.00 WIB</p>
@@ -113,13 +254,11 @@
             <p class="font-bold text-amber-950 mt-0.5">Panitia Pelaksana FINPRO 2026</p>
           </div>
 
-          <!-- Tombol Lanjut ke Detail & Form -->
-          <button onclick="bukaUndangan()" class="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-amber-700/30 transition transform active:scale-[0.98] text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
-            Buka Undangan & Daftar →
+          <button onclick="bukaFormPendaftaran()" class="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-amber-700/30 transition transform active:scale-[0.98] text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+            Lanjut ke Detail & Form Daftar →
           </button>
         </div>
 
-        <!-- Ornamen Emas Bawah Bingkai -->
         <div class="mx-auto w-4/5 h-4 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 rounded-b-full border-2 border-t-0 border-amber-500/60 shadow-sm"></div>
       </div>
 
@@ -138,10 +277,10 @@
     </div>
   </section>
 
-  <!-- TAHAP 2: INFORMASI LENGKAP ACARA & FORMULIR PENDAFTARAN -->
-  <div id="kontenUtama" class="hidden animate-fade-in bg-amber-50/70 min-h-screen">
-    
-    <!-- Header Senada Tema Honey & Gold -->
+  <!-- =====================================================================
+       STAGE 4: INFORMASI LENGKAP ACARA & FORMULIR PENDAFTARAN
+  ====================================================================== -->
+  <div id="kontenUtama" class="hidden bg-amber-50 min-h-screen">
     <header class="bg-gradient-to-r from-amber-800 via-amber-700 to-yellow-700 text-white py-10 px-4 text-center shadow-md">
       <button onclick="kembaliKeUndangan()" class="text-xs text-amber-200 hover:text-white underline mb-3 inline-block cursor-pointer">← Kembali ke Kartu Undangan</button>
       <h1 class="font-script text-5xl sm:text-6xl text-amber-200 drop-shadow">Finpro 2026</h1>
@@ -149,8 +288,6 @@
     </header>
 
     <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
-      
-      <!-- Informasi Lokasi & Rundown -->
       <section class="grid md:grid-cols-2 gap-6">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-200">
           <h2 class="text-lg font-bold text-amber-900 mb-3">📍 Lokasi & Registrasi Lobby</h2>
@@ -173,7 +310,6 @@
         </div>
       </section>
 
-      <!-- Form Pendaftaran -->
       <section id="daftar" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-200">
         <h2 class="text-2xl font-bold text-amber-900 mb-1">Formulir Konfirmasi Kehadiran</h2>
         <p class="text-sm text-stone-500 mb-6">Nomor kedatangan (contoh: <code class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">2025-1</code>) akan dibuat otomatis sesuai urutan pendaftar di angkatan Anda.</p>
@@ -213,7 +349,6 @@
         </form>
       </section>
 
-      <!-- Hasil Kartu QR Code -->
       <section id="kartuSection" class="hidden bg-gradient-to-br from-amber-900 to-stone-900 text-white p-6 md:p-8 rounded-2xl text-center shadow-xl">
         <h3 class="text-xl font-bold text-amber-300">Kartu Registrasi Lobby Anda</h3>
         <p class="text-xs text-amber-100/80 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
@@ -224,17 +359,65 @@
           <p id="cardDetail" class="text-xs text-stone-500 mt-1"></p>
         </div>
       </section>
-
     </main>
   </div>
 
   <script>
-    // TEMPELKAN URL WEB APP (/exec) DARI SPREADSHEET BARU ANDA DI SINI
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF01fdfBtR9AFDzk51_ZtgNk08rUIoemJ2aXeAlBEVHCOnGNsfUCTsU4oaYtJTz-pT/exec";
+    // TEMPELKAN URL WEB APP (/exec) SPREADSHEET BARU ANDA DI SINI
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3qEFNon3lupsE3XJ5Vffl_bsARtAegymzTKnMQVyG-K-QV6HqKIYibx0cxye3pIo8/exec";
 
-    function bukaUndangan() {
+    let pintuSudahDiketuk = false;
+
+    // Transisi 1: Pintu Terbuka -> Masuk ke Taman & Gelembung
+    function bukaPintuTaman() {
+      if (pintuSudahDiketuk) return;
+      pintuSudahDiketuk = true;
+
+      const pintuWrapper = document.getElementById('pintuWrapper');
+      const stagePintu = document.getElementById('stagePintu');
+      const stageTaman = document.getElementById('stageTaman');
+      const bgTamanImg = document.getElementById('bgTamanImg');
+      const bubbleContainer = document.getElementById('bubbleContainer');
+
+      // Buka daun pintu & zoom masuk ke cahaya
+      pintuWrapper.classList.add('pintu-terbuka');
+
+      // Munculkan layar taman di belakang pintu
+      setTimeout(() => {
+        stageTaman.classList.remove('hidden');
+        bgTamanImg.classList.add('taman-masuk');
+        bubbleContainer.classList.add('taman-aktif');
+      }, 500);
+
+      // Hilangkan layer pintu setelah selesai zoom masuk
+      setTimeout(() => {
+        stagePintu.style.display = 'none';
+      }, 1850);
+    }
+
+    // Transisi 2: Bubble di Taman -> Kartu Surat Undangan Honey & Sunflower
+    function pecahkanBubbleKeSurat() {
+      const stageTaman = document.getElementById('stageTaman');
+      const suratUndangan = document.getElementById('suratUndangan');
+      const kartuMain = document.getElementById('kartuUndanganMain');
+
+      stageTaman.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      stageTaman.style.opacity = '0';
+      stageTaman.style.transform = 'scale(1.08)';
+
+      setTimeout(() => {
+        stageTaman.classList.add('hidden');
+        suratUndangan.classList.remove('hidden');
+        kartuMain.classList.add('card-pop');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 550);
+    }
+
+    // Transisi 3: Kartu Surat -> Halaman Detail & Form Daftar
+    function bukaFormPendaftaran() {
       document.getElementById('suratUndangan').classList.add('hidden');
       document.getElementById('kontenUtama').classList.remove('hidden');
+      document.getElementById('kontenUtama').classList.add('card-pop');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -244,6 +427,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // Logika Nomor Otomatis & Pengiriman Form ke Spreadsheet
     const selectAngkatan = document.getElementById('angkatan');
     const previewNomor = document.getElementById('previewNomor');
     let dataPeserta = JSON.parse(localStorage.getItem('gathering_peserta_honey') || '[]');
