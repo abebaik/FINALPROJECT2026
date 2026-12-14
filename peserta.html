@@ -3,113 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FINAL PROJECT 2026</title>
+  <title>Undangan Gathering Lintas Angkatan 2005 - 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-serif-title { font-family: 'Cinzel', serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Efek Teks Emas Berkilau seperti Judul di Referensi */
+    .gold-calligraphy {
+      background: linear-gradient(180deg, #FFF3B0 0%, #F59E0B 45%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 3px 0px #ffffff) drop-shadow(0px 6px 10px rgba(120, 53, 15, 0.35));
+    }
+
+    /* Tekstur Kertas Perkamen di Tengah */
+    .parchment-box {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FEF9E7 50%, #FBF3D5 100%);
+      box-shadow: 0 20px 45px -10px rgba(120, 53, 15, 0.25), inset 0 0 25px rgba(245, 158, 11, 0.15);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .bee-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .bee-float-delay { animation: floatSlow 4.2s ease-in-out 1s infinite; }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.6s ease-out forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+<body class="bg-amber-50 text-stone-800 min-h-screen">
 
-  <!-- TAHAP 1: SURAT UNDANGAN -->
-  <section id="suratUndangan" class="min-h-screen flex items-center justify-center p-4 py-10 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900">
-    <div class="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-amber-200/40 animate-fade-in">
+  <!-- TAHAP 1: SURAT UNDANGAN TEMA HONEY, BEE & SUNFLOWER -->
+  <section id="suratUndangan" class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-b from-sky-200 via-sky-100 to-amber-100 relative overflow-hidden">
+    
+    <!-- Kartu Undangan Utama -->
+    <div class="max-w-lg w-full rounded-[2rem] shadow-2xl overflow-hidden relative bg-gradient-to-b from-sky-300 via-sky-100 to-lime-100 border-4 border-white/80 animate-fade-in">
       
-      <div class="bg-indigo-900 text-white px-6 py-8 text-center border-b-4 border-amber-400">
-        <span class="bg-amber-400 text-slate-900 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">Surat Undangan</span>
-        <h1 class="text-2xl md:text-4xl font-bold mt-4 tracking-tight">FINPRO 2026</h1>
-        <p class="text-indigo-200 text-sm md:text-base mt-1">isi sesuatu apa gitu</p>
+      <!-- Dekorasi Tetesan Madu (Honey Drip) di Bagian Atas -->
+      <div class="w-full relative z-10 -mt-1">
+        <svg viewBox="0 0 500 115" class="w-full h-auto drop-shadow-md" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="honeyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F59E0B" />
+              <stop offset="65%" stop-color="#FBBF24" />
+              <stop offset="100%" stop-color="#FDE68A" />
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L500,0 L500,48 C485,48 482,88 470,88 C458,88 455,42 438,42 C420,42 418,105 402,105 C386,105 384,38 362,38 C340,38 338,76 324,76 C310,76 308,35 285,35 C262,35 260,112 242,112 C224,112 222,44 198,44 C174,44 172,82 156,82 C140,82 138,36 112,36 C86,36 84,96 68,96 C52,96 50,45 28,45 C12,45 8,68 0,68 Z" fill="url(#honeyGrad)"/>
+        </svg>
       </div>
 
-      <div class="p-6 md:p-10 space-y-5 text-slate-700 leading-relaxed text-sm md:text-base">
-        <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-100 pb-3">
-          <span>No: 001/PAN-FINPRO/2026</span>
-          <span>Hal: Undangan Gathering Akbar</span>
-        </div>
+      <!-- Dekorasi Dedaunan Kiri & Kanan Atas -->
+      <div class="absolute top-12 -left-4 text-5xl opacity-85 pointer-events-none select-none rotate-12">🌿</div>
+      <div class="absolute top-14 -right-4 text-5xl opacity-85 pointer-events-none select-none -scale-x-100 -rotate-12">🌿</div>
 
-        <p class="font-semibold text-slate-900">Assalamu’alaikum Warahmatullahi Wabarakatuh,</p>
+      <!-- Judul Kaligrafi Emas -->
+      <div class="text-center px-4 -mt-3 relative z-20">
+        <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-900/80 mb-1">Undangan Resmi</p>
+        <h1 class="font-script text-6xl sm:text-7xl gold-calligraphy leading-none py-1">Finpro 2026</h1>
+        <p class="font-serif-title text-xs sm:text-sm font-bold text-amber-900 tracking-wider mt-1">Gathering Lintas Angkatan 2005 – 2026</p>
+      </div>
+
+      <!-- Area Bingkai Perkamen & Lebah -->
+      <div class="relative px-5 sm:px-8 pt-6 pb-8 z-20">
         
-        <p>
-            Dengan penuh rasa syukur dan hormat, kami FK UIN Jakarta angkatan 2026 mengundang kakak kakak untuk hadir dan menyambung kembali tali silaturahmi dalam acara <strong>FINPRO 2026</strong>.
-        </p>
+        <!-- Lebah Kiri Atas -->
+        <div class="absolute top-2 left-3 sm:left-5 text-4xl sm:text-5xl z-30 bee-float drop-shadow-md select-none">🐝</div>
+        <!-- Lebah Kanan Tengah -->
+        <div class="absolute top-1/2 -right-1 sm:right-2 text-3xl sm:text-4xl z-30 bee-float-delay drop-shadow-md select-none -scale-x-100">🐝</div>
 
-        <p>
-          Acara ini diselenggarakan sebagai ruang silahturahmi, berbagi pengalaman, serta mempererat kebersamaan antar-generasi yang akan dilaksanakan pada:
-        </p>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 md:p-5 space-y-2.5 text-sm">
-          <div class="flex items-start gap-3">
-            <span class="text-lg">📅</span>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Hari & Tanggal</p>
-              <p class="font-bold text-slate-900">Sabtu, 6 Februari 2027</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-lg">⏰</span>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Waktu</p>
-              <p class="font-bold text-slate-900">15.00 – 20.00 WIB</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-lg">📍</span>
-            <div>
-              <p class="text-xs text-slate-400 uppercase font-semibold">Tempat</p>
-              <p class="font-bold text-slate-900">Syahida Inn UIN Syarif Hidayatullah</p>
-            </div>
-          </div>
+        <!-- Ornamen Mahkota Emas Atas Bingkai -->
+        <div class="mx-auto w-4/5 h-5 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 rounded-t-full border-2 border-amber-500/60 shadow-sm flex items-center justify-center">
+          <span class="text-amber-700 text-xs">✦ ❁ ✦</span>
         </div>
 
-        <p>
-          Besar harapan kami atas kehadiran kakak kakak sekalian untuk memeriahkan momen kebersamaan ini. Berikut detail acara dan silahkan konfirmasi kehadiran melalui tombol di bawah ini.
-        </p>
+        <!-- Kotak Kertas Perkamen Isi Surat (Rata Tengah seperti Contoh) -->
+        <div class="parchment-box rounded-2xl border-2 border-amber-400/70 px-5 py-7 sm:px-8 sm:py-8 text-center relative">
+          
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-amber-800/75 mb-3">
+            Assalamu’alaikum Wr. Wb.
+          </p>
 
-        <div class="pt-2">
-          <p class="text-xs text-slate-500">Hormat kami,</p>
-          <p class="font-bold text-indigo-900">FK UIN Jakarta angkatan 2026</p>
-        </div>
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4">
+            Dengan penuh rasa syukur dan hangatnya kebersamaan, kami mengundang seluruh rekan serta alumni dari <strong>Angkatan 2005 hingga 2026</strong> untuk hadir dalam acara temu kangen & silaturahmi akbar <strong>FINPRO 2026</strong>.
+          </p>
 
-        <div class="pt-4">
-          <button onclick="bukaUndangan()" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-900/20 transition flex items-center justify-center gap-2 text-base cursor-pointer">
-            <span>Buka Detail Acara & Daftar Kehadiran</span>
-            <span>→</span>
+          <!-- Detail Waktu & Tempat -->
+          <div class="my-5 py-3.5 px-3 bg-amber-100/70 border-y border-amber-400/50 rounded-xl space-y-1.5 text-xs sm:text-sm">
+            <p class="font-bold text-amber-950">📅 Sabtu, 6 Februari 2027</p>
+            <p class="font-semibold text-amber-900">⏰ Pukul 15.00 – 20.00 WIB</p>
+            <p class="font-bold text-amber-950">📍 Syahida Inn UIN Syarif Hidayatullah</p>
+          </div>
+
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-5">
+            Kehadiran Anda menjadi bagian manis yang melengkapi cerita lintas generasi kita. Silakan buka informasi lengkap acara serta lakukan konfirmasi kehadiran melalui tombol di bawah ini.
+          </p>
+
+          <div class="text-xs text-amber-900/80 mb-5">
+            <p>Hormat kami,</p>
+            <p class="font-bold text-amber-950 mt-0.5">Panitia Pelaksana FINPRO 2026</p>
+          </div>
+
+          <!-- Tombol Lanjut ke Detail & Form -->
+          <button onclick="bukaUndangan()" class="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-amber-700/30 transition transform active:scale-[0.98] text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+            Buka Undangan & Daftar →
           </button>
         </div>
+
+        <!-- Ornamen Emas Bawah Bingkai -->
+        <div class="mx-auto w-4/5 h-4 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 rounded-b-full border-2 border-t-0 border-amber-500/60 shadow-sm"></div>
+      </div>
+
+      <!-- Dekorasi Bunga Matahari & Lebah di Bagian Bawah -->
+      <div class="relative bg-gradient-to-t from-lime-300/80 via-lime-200/50 to-transparent pt-2 pb-4 px-4 text-center z-10">
+        <div class="flex justify-between items-end text-4xl sm:text-5xl -mt-6 px-1 select-none pointer-events-none">
+          <span class="-rotate-12">🌻</span>
+          <span class="text-3xl mb-2 bee-float">🐝</span>
+          <span>🌻</span>
+          <span class="text-2xl mb-1">🌼</span>
+          <span class="rotate-12">🌻</span>
+        </div>
+        <p class="text-[11px] font-bold text-amber-950/70 tracking-widest uppercase mt-1">Konfirmasi Kehadiran • Angkatan 2005 – 2026</p>
       </div>
 
     </div>
   </section>
 
   <!-- TAHAP 2: INFORMASI LENGKAP ACARA & FORMULIR PENDAFTARAN -->
-  <div id="kontenUtama" class="hidden animate-fade-in">
-    <header class="bg-indigo-900 text-white py-10 px-4 text-center">
-      <button onclick="kembaliKeUndangan()" class="text-xs text-indigo-200 hover:text-white underline mb-3 inline-block cursor-pointer">← Lihat Kembali Surat Undangan</button>
-      <h1 class="text-2xl md:text-4xl font-bold">FINPRO 2026 • nama acara</h1>
-      <p class="text-indigo-200 text-sm md:text-base mt-1">Sabtu, 6 Februari 2027 • 15.00 – 20.00 WIB • Syahida Inn UIN Syarif Hidayatullah</p>
+  <div id="kontenUtama" class="hidden animate-fade-in bg-amber-50/70 min-h-screen">
+    
+    <!-- Header Senada Tema Honey & Gold -->
+    <header class="bg-gradient-to-r from-amber-800 via-amber-700 to-yellow-700 text-white py-10 px-4 text-center shadow-md">
+      <button onclick="kembaliKeUndangan()" class="text-xs text-amber-200 hover:text-white underline mb-3 inline-block cursor-pointer">← Kembali ke Kartu Undangan</button>
+      <h1 class="font-script text-5xl sm:text-6xl text-amber-200 drop-shadow">Finpro 2026</h1>
+      <p class="text-amber-100 text-sm md:text-base mt-1">Sabtu, 6 Februari 2027 • 15.00 – 20.00 WIB • Syahida Inn UIN Syarif Hidayatullah</p>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-10 space-y-10">
+    <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+      
+      <!-- Informasi Lokasi & Rundown -->
       <section class="grid md:grid-cols-2 gap-6">
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-          <h2 class="text-xl font-bold text-indigo-900 mb-3">📍 Lokasi & Registrasi Lobby</h2>
-          <p class="text-sm text-slate-700 font-semibold mb-1">Syahida Inn UIN Syarif Hidayatullah</p>
-          <p class="text-sm text-slate-600 mb-4">Registrasi ulang dilakukan di meja panitia Lobby Utama dengan menunjukkan QR Code kartu peserta yang didapat setelah mengisi formulir di bawah.</p>
-          <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
-            <strong>Info Penjemputan:</strong> Panitia menyediakan titik kumpul penjemputan dari lokasi yang ditentukan (jadwal dan lokasi final diinfokan H-3).
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-200">
+          <h2 class="text-lg font-bold text-amber-900 mb-3">📍 Lokasi & Registrasi Lobby</h2>
+          <p class="text-sm text-stone-800 font-semibold mb-1">Syahida Inn UIN Syarif Hidayatullah</p>
+          <p class="text-sm text-stone-600 mb-4">Registrasi ulang dilakukan di meja panitia Lobby Utama dengan menunjukkan QR Code kartu peserta yang didapat setelah mengisi formulir di bawah.</p>
+          <div class="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900">
+            <strong>Info Penjemputan:</strong> Panitia menyediakan titik kumpul penjemputan dari stasiun/terminal terdekat (jadwal final diinfokan H-3 di grup).
           </div>
         </div>
 
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-          <h2 class="text-xl font-bold text-indigo-900 mb-3">🕒 Rundown Acara</h2>
-          <ul class="text-sm space-y-2.5 text-slate-700">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-amber-200">
+          <h2 class="text-lg font-bold text-amber-900 mb-3">🕒 Rundown Acara</h2>
+          <ul class="text-sm space-y-2.5 text-stone-700">
             <li><strong>15.00 – 15.30:</strong> Registrasi Lobby & Scan QR</li>
             <li><strong>15.30 – 16.30:</strong> Pembukaan & Sambutan Lintas Angkatan</li>
             <li><strong>16.30 – 18.00:</strong> Sesi Sharing & Games Angkatan 2005–2026</li>
@@ -119,59 +173,63 @@
         </div>
       </section>
 
-      <section id="daftar" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-        <h2 class="text-2xl font-bold text-indigo-900 mb-1">Formulir Konfirmasi Kehadiran</h2>
-        <p class="text-sm text-slate-500 mb-6">Nomor kedatangan (contoh: <code class="bg-slate-100 px-1 rounded">2025-1</code>) akan dibuat otomatis sesuai urutan pendaftar di angkatan Anda.</p>
+      <!-- Form Pendaftaran -->
+      <section id="daftar" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-amber-200">
+        <h2 class="text-2xl font-bold text-amber-900 mb-1">Formulir Konfirmasi Kehadiran</h2>
+        <p class="text-sm text-stone-500 mb-6">Nomor kedatangan (contoh: <code class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">2025-1</code>) akan dibuat otomatis sesuai urutan pendaftar di angkatan Anda.</p>
 
         <form id="regForm" class="space-y-4">
           <div>
-            <label class="block text-sm font-medium mb-1">Nama Lengkap *</label>
-            <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+            <label class="block text-sm font-medium text-stone-700 mb-1">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda" class="w-full border border-amber-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-600">
           </div>
 
           <div class="grid md:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium mb-1">Angkatan (2005 – 2026) *</label>
-              <select id="angkatan" required class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600"></select>
+              <label class="block text-sm font-medium text-stone-700 mb-1">Angkatan (2005 – 2026) *</label>
+              <select id="angkatan" required class="w-full border border-amber-300 rounded-xl px-3.5 py-2.5 bg-white focus:outline-none focus:border-amber-600"></select>
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">Estimasi Nomor Kedatangan</label>
-              <input type="text" id="previewNomor" readonly class="w-full bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 font-mono font-bold text-indigo-700">
+              <label class="block text-sm font-medium text-stone-700 mb-1">Estimasi Nomor Kedatangan</label>
+              <input type="text" id="previewNomor" readonly class="w-full bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 font-mono font-bold text-amber-800">
             </div>
           </div>
 
           <div>
-            <label class="block text-sm font-medium mb-1">Alergi / Pantangan Makanan</label>
-            <input type="text" id="alergi" placeholder="Contoh: Tidak ada / Alergi udang / Vegetarian" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-600">
+            <label class="block text-sm font-medium text-stone-700 mb-1">Alergi / Pantangan Makanan</label>
+            <input type="text" id="alergi" placeholder="Contoh: Tidak ada / Alergi udang / Vegetarian" class="w-full border border-amber-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-600">
           </div>
 
           <div>
-            <label class="block text-sm font-medium mb-1">Opsi Penjemputan (Tentatif / Belum Pasti)</label>
-            <select id="jemput" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:border-indigo-600">
+            <label class="block text-sm font-medium text-stone-700 mb-1">Opsi Penjemputan (Tentatif / Belum Pasti)</label>
+            <select id="jemput" class="w-full border border-amber-300 rounded-xl px-3.5 py-2.5 bg-white focus:outline-none focus:border-amber-600">
               <option value="Belum Pasti">Belum Pasti (Menyusul)</option>
               <option value="Perlu Dijemput">Perlu Dijemput Panitia</option>
               <option value="Berangkat Mandiri">Tidak (Berangkat Mandiri)</option>
             </select>
           </div>
 
-          <button type="submit" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition cursor-pointer">Daftar & Buat Kartu QR</button>
+          <button type="submit" id="btnSubmit" class="w-full bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-bold py-3.5 rounded-xl shadow-md transition cursor-pointer">Daftar & Buat Kartu QR</button>
         </form>
       </section>
 
-      <section id="kartuSection" class="hidden bg-indigo-950 text-white p-6 md:p-8 rounded-2xl text-center">
-        <h3 class="text-xl font-bold text-amber-400">Kartu Registrasi Lobby Anda</h3>
-        <p class="text-xs text-indigo-200 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
-        <div class="bg-white text-slate-900 max-w-xs mx-auto mt-6 p-5 rounded-xl shadow-lg">
+      <!-- Hasil Kartu QR Code -->
+      <section id="kartuSection" class="hidden bg-gradient-to-br from-amber-900 to-stone-900 text-white p-6 md:p-8 rounded-2xl text-center shadow-xl">
+        <h3 class="text-xl font-bold text-amber-300">Kartu Registrasi Lobby Anda</h3>
+        <p class="text-xs text-amber-100/80 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
+        <div class="bg-white text-stone-900 max-w-xs mx-auto mt-6 p-5 rounded-2xl shadow-lg border-2 border-amber-300">
           <div id="qrcode" class="flex justify-center my-2"></div>
-          <p id="cardKode" class="text-2xl font-mono font-extrabold text-indigo-700 mt-3"></p>
+          <p id="cardKode" class="text-2xl font-mono font-extrabold text-amber-700 mt-3"></p>
           <p id="cardNama" class="font-bold text-base mt-1"></p>
-          <p id="cardDetail" class="text-xs text-slate-500 mt-1"></p>
+          <p id="cardDetail" class="text-xs text-stone-500 mt-1"></p>
         </div>
       </section>
+
     </main>
   </div>
 
   <script>
+    // TEMPELKAN URL WEB APP (/exec) DARI SPREADSHEET BARU ANDA DI SINI
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyF01fdfBtR9AFDzk51_ZtgNk08rUIoemJ2aXeAlBEVHCOnGNsfUCTsU4oaYtJTz-pT/exec";
 
     function bukaUndangan() {
@@ -188,7 +246,7 @@
 
     const selectAngkatan = document.getElementById('angkatan');
     const previewNomor = document.getElementById('previewNomor');
-    let dataPeserta = JSON.parse(localStorage.getItem('gathering_peserta_baru') || '[]');
+    let dataPeserta = JSON.parse(localStorage.getItem('gathering_peserta_honey') || '[]');
 
     for (let thn = 2026; thn >= 2005; thn--) {
       const opt = document.createElement('option');
@@ -232,7 +290,7 @@
       }
 
       dataPeserta.push({ kode: kodeFinal, nama, angkatan, alergi, jemput });
-      localStorage.setItem('gathering_peserta_baru', JSON.stringify(dataPeserta));
+      localStorage.setItem('gathering_peserta_honey', JSON.stringify(dataPeserta));
       updatePreview();
 
       document.getElementById('kartuSection').classList.remove('hidden');
