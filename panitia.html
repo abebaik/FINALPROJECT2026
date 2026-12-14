@@ -9,6 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    #reader {
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #reader video {
+      border-radius: 0.75rem;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body class="bg-stone-950 text-stone-100 min-h-screen p-4 md:p-6">
@@ -25,9 +35,18 @@
 
     <!-- Area Kamera Scanner -->
     <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-xl">
-      <div id="reader" class="w-full rounded-xl overflow-hidden bg-black"></div>
+      <div id="reader" class="w-full rounded-xl overflow-hidden bg-stone-950 border-2 border-dashed border-amber-500/40 relative">
+        <div id="cameraPlaceholder" class="text-center p-6 space-y-3">
+          <div class="text-4xl">📷</div>
+          <p class="text-xs text-stone-400">Kamera belum aktif. Klik tombol di bawah jika kamera tidak muncul otomatis.</p>
+          <button type="button" onclick="mulaiKamera()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow transition cursor-pointer">
+            Nyalakan Kamera Scanner
+          </button>
+        </div>
+      </div>
+
       <div id="scanStatus" class="mt-3 text-center text-xs font-medium text-amber-300">
-        Siap memindai QR Code...
+        Menunggu akses kamera...
       </div>
     </div>
 
@@ -43,7 +62,7 @@
     <div class="bg-stone-900 border border-stone-800 rounded-2xl p-4">
       <label class="block text-xs font-semibold text-stone-400 mb-2">Input Kode Manual (Tekan Enter)</label>
       <div class="flex gap-2">
-        <input type="text" id="manualKode" placeholder="Contoh: 2025-1" class="flex-1 bg-stone-950 border border-stone-700 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-amber-500">
+        <input type="text" id="manualKode" placeholder="Contoh: 2026-1" class="flex-1 bg-stone-950 border border-stone-700 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:border-amber-500">
         <button onclick="prosesManual()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
           Cek
         </button>
@@ -63,13 +82,14 @@
   </div>
 
   <script>
-    // PASTIKAN URL INI SAMA PERSIS DENGAN SCRIPT_URL DI HALAMAN PESERTA (index.html)
+    // GANTI DENGAN URL WEB APP (/exec) DARI SPREADSHEET PESERTA FINPRO 2026 ANDA
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiEC8eNfP9CgTXI0MBnLtxeWH5aEMNqEyTYD5p-9zimv4SjZ-31CGsS9MUVrLFX8Hu/exec";
 
     let sedangMemproses = false;
     let riwayatScan = [];
+    let html5QrCode = null;
+    let kameraAktif = false;
 
-    // Efek Suara Beep saat Scan Berhasil
     function bunyiBeep(sukses = true) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -121,7 +141,6 @@
         statusEl.textContent = 'Koneksi terganggu.';
       }
 
-      // Jeda 2 detik agar kamera tidak men-scan QR yang sama berkali-kali
       setTimeout(() => {
         sedangMemproses = false;
       }, 2000);
@@ -157,23 +176,47 @@
       if (e.key === 'Enter') prosesManual();
     });
 
-       // Inisialisasi Kamera (Otomatis fallback ke webcam jika dibuka di laptop)
-    const html5QrCode = new Html5Qrcode("reader");
-    Html5Qrcode.getCameras().then(devices => {
-      if (devices && devices.length) {
-        // Pilih kamera belakang jika ada (HP), jika tidak pakai kamera pertama (Laptop)
-        const backCam = devices.find(d => d.label.toLowerCase().includes('back') || d.label.toLowerCase().includes('belakang'));
-        const cameraId = backCam ? backCam.id : devices[0].id;
+    async function mulaiKamera() {
+      if (kameraAktif) return;
+      const statusEl = document.getElementById('scanStatus');
+      const placeholder = document.getElementById('cameraPlaceholder');
 
-        html5QrCode.start(
-          cameraId,
-          { fps: 10, qrbox: { width: 230, height: 230 } },
-          (decodedText) => { kirimCheckIn(decodedText); },
-          () => {}
-        );
-      } else {
-        document.getElementById('scanStatus').textContent = 'Kamera tidak terdeteksi. Gunakan input manual di bawah.';
+      try {
+        statusEl.textContent = 'Membuka kamera...';
+        html5QrCode = new Html5Qrcode("reader");
+        const devices = await Html5Qrcode.getCameras();
+
+        if (devices && devices.length > 0) {
+          const backCam = devices.find(d =>
+            d.label.toLowerCase().includes('back') ||
+            d.label.toLowerCase().includes('belakang') ||
+            d.label.toLowerCase().includes('environment')
+          );
+          const cameraId = backCam ? backCam.id : devices[0].id;
+
+          if (placeholder) placeholder.remove();
+          kameraAktif = true;
+
+          await html5QrCode.start(
+            cameraId,
+            { fps: 10, qrbox: { width: 230, height: 230 } },
+            (decodedText) => { kirimCheckIn(decodedText); },
+            () => {}
+          );
+          statusEl.textContent = 'Kamera aktif! Arahkan ke QR Code peserta.';
+        } else {
+          statusEl.textContent = 'Tidak ada kamera terdeteksi di perangkat ini. Gunakan input manual.';
+        }
+      } catch (err) {
+        kameraAktif = false;
+        statusEl.textContent = 'Izin kamera diblokir browser. Klik ikon gembok/kamera di bilah URL untuk mengizinkan, lalu klik Nyalakan Kamera.';
       }
-    }).catch(err => {
-      document.getElementById('scanStatus').textContent = 'Izin kamera ditolak browser. Klik ikon gembok di bilah alamat untuk mengizinkan.';
+    }
+
+    // Otomatis mencoba menyalakan kamera saat halaman selesai dimuat
+    window.addEventListener('load', () => {
+      setTimeout(mulaiKamera, 500);
     });
+  </script>
+</body>
+</html>
