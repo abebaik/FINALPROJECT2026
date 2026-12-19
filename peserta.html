@@ -323,13 +323,17 @@
       <!-- Hasil Kartu QR Code -->
       <section id="kartuSection" class="hidden bg-gradient-to-br from-amber-900 to-stone-900 text-white p-6 md:p-8 rounded-2xl text-center shadow-xl">
         <h3 class="text-xl font-bold text-amber-300">Kartu Registrasi Lobby Anda</h3>
-        <p class="text-xs text-amber-100/80 mt-1">Simpan/screenshot kartu ini untuk di-scan di meja registrasi lobby</p>
+        <p class="text-xs text-amber-100/80 mt-1">Kartu ini otomatis tersimpan di browser Anda untuk di-scan di meja registrasi lobby</p>
         <div class="bg-white text-stone-900 max-w-xs mx-auto mt-6 p-5 rounded-2xl shadow-lg border-2 border-amber-300">
           <div id="qrcode" class="flex justify-center my-2"></div>
           <p id="cardKode" class="text-2xl font-mono font-extrabold text-amber-700 mt-3"></p>
           <p id="cardNama" class="font-bold text-base mt-1"></p>
           <p id="cardDetail" class="text-xs text-stone-500 mt-1"></p>
         </div>
+
+        <button type="button" onclick="daftarUlang()" class="mt-5 text-xs text-amber-200 hover:text-white underline cursor-pointer">
+          Daftar Orang Lain / Reset
+        </button>
       </section>
 
     </main>
@@ -365,6 +369,40 @@
       document.getElementById('halamanAmplop').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // Fungsi Menampilkan Kartu QR Code
+    function tampilkanKartuQR(data) {
+      document.getElementById('kartuSection').classList.remove('hidden');
+      document.getElementById('cardKode').textContent = data.kode;
+      document.getElementById('cardNama').textContent = data.nama;
+      document.getElementById('cardDetail').textContent = `Angkatan ${data.angkatan} • Alergi: ${data.alergi} • Jemput: ${data.jemput}`;
+      
+      const qrBox = document.getElementById('qrcode');
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: data.kode, width: 160, height: 160 });
+    }
+
+    // Fungsi Reset jika ingin mendaftarkan orang lain dari HP yang sama
+    function daftarUlang() {
+      if (confirm('Hapus tampilan kartu QR saat ini untuk mendaftarkan peserta lain? (Data Anda di Google Sheets tetap aman)')) {
+        localStorage.removeItem('kartu_qr_finpro2026');
+        document.getElementById('kartuSection').classList.add('hidden');
+        document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Otomatis Cek saat Halaman Dibuka Kembali (agar QR tidak hilang saat tab di-close)
+    window.addEventListener('load', () => {
+      const kartuTersimpan = localStorage.getItem('kartu_qr_finpro2026');
+      if (kartuTersimpan) {
+        const data = JSON.parse(kartuTersimpan);
+        masukKeDetail();
+        tampilkanKartuQR(data);
+        setTimeout(() => {
+          document.getElementById('kartuSection').scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      }
+    });
 
     // Logika Nomor Otomatis & Pengiriman Form ke Spreadsheet
     const selectAngkatan = document.getElementById('angkatan');
@@ -412,18 +450,13 @@
         alert('Gagal terhubung ke server, menyimpan secara lokal.');
       }
 
-      dataPeserta.push({ kode: kodeFinal, nama, angkatan, alergi, jemput });
+      const dataKartu = { kode: kodeFinal, nama, angkatan, alergi, jemput };
+      dataPeserta.push(dataKartu);
       localStorage.setItem('gathering_peserta_honey', JSON.stringify(dataPeserta));
+      localStorage.setItem('kartu_qr_finpro2026', JSON.stringify(dataKartu));
       updatePreview();
 
-      document.getElementById('kartuSection').classList.remove('hidden');
-      document.getElementById('cardKode').textContent = kodeFinal;
-      document.getElementById('cardNama').textContent = nama;
-      document.getElementById('cardDetail').textContent = `Angkatan ${angkatan} • Alergi: ${alergi} • Jemput: ${jemput}`;
-      
-      const qrBox = document.getElementById('qrcode');
-      qrBox.innerHTML = '';
-      new QRCode(qrBox, { text: kodeFinal, width: 160, height: 160 });
+      tampilkanKartuQR(dataKartu);
 
       document.getElementById('kartuSection').scrollIntoView({ behavior: 'smooth' });
       btn.disabled = false;
